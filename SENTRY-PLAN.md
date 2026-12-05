@@ -36,4 +36,4 @@ Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring
 - [x] 9. Add scoring/best-time persistence via localStorage; add test for score calculation
 - [x] 10. Add reduced-motion and keyboard-only accessibility pass; verify with manual checklist
 - [x] 11. Add build and preview scripts; run npm run build and npm run preview to verify
-- [ ] 12. Write README.md: how to run locally, how to play, how to turn core into a plugin (npm package / Web Component), and how to add new seeds
+- [x] 12. Write README.md: how to run locally, how to play, how to turn core into a plugin (npm package / Web Component), and how to add new seeds
