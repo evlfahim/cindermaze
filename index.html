@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="CinderMaze — a browser maze where embers ignite corridors and force rerouting." />
+    <title>CinderMaze</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>CinderMaze</h1>
+        <p id="seed-label" class="seed"></p>
+      </header>
+      <div id="hud" aria-live="polite">
+        <span id="hud-time">0.0s</span>
+        <span id="hud-exposure">0%</span>
+        <span id="hud-score"></span>
+      </div>
+      <canvas id="game" aria-label="CinderMaze maze canvas"></canvas>
+      <p id="status" class="status">Press Enter to start</p>
+      <footer>
+        <span>Arrows / WASD to move · Enter to start · R to reset</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

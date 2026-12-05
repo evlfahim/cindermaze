@@ -31,7 +31,7 @@ Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring
 - [x] 4. Create src/core/game.ts: game state machine (idle, playing, won, lost) and scoring; add unit tests for state transitions
 - [x] 5. Build src/ui/canvas.ts: render maze, embers, and player on canvas from core state
 - [x] 6. Add src/ui/input.ts: keyboard/touch controls feeding core actions
-- [ ] 7. Wire src/main.ts: load daily seed from URL or date, instantiate core, run game loop
+- [x] 7. Wire src/main.ts: load daily seed from URL or date, instantiate core, run game loop
 - [ ] 8. Add daily seed mode: deterministic seed from date, show seed in UI, allow custom seed override
 - [ ] 9. Add scoring/best-time persistence via localStorage; add test for score calculation
 - [ ] 10. Add reduced-motion and keyboard-only accessibility pass; verify with manual checklist

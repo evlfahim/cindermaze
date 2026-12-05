@@ -1,0 +1,97 @@
+// CinderMaze entry point: wire core + UI + game loop.
+
+import { generateMaze, mulberry32, hashSeed } from './core/maze';
+import { Game } from './core/game';
+import { resolveSeed } from './core/seed';
+import { CanvasRenderer } from './ui/canvas';
+import { InputController } from './ui/input';
+
+const COLS = 15;
+const ROWS = 11;
+const EMBER_COUNT = 4;
+
+function el<T extends HTMLElement>(id: string): T {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`missing #${id}`);
+  return node as T;
+}
+
+function init(): void {
+  const canvas = el<HTMLCanvasElement>('game');
+  const seedLabel = el<HTMLParagraphElement>('seed-label');
+  const hudTime = el<HTMLSpanElement>('hud-time');
+  const hudExposure = el<HTMLSpanElement>('hud-exposure');
+  const hudScore = el<HTMLSpanElement>('hud-score');
+  const statusEl = el<HTMLParagraphElement>('status');
+
+  const seed = resolveSeed(window.location.href);
+  seedLabel.textContent = `seed: ${seed}`;
+
+  const maze = generateMaze(seed, COLS, ROWS);
+  const game = new Game(maze);
+  const renderer = new CanvasRenderer(canvas);
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+  const rng = mulberry32(hashSeed(`${seed}:embers`));
+  let embersSpawned = false;
+
+  const spawnEmbers = () => {
+    if (embersSpawned) return;
+    embersSpawned = true;
+    game.embers.spawnEmbers(rng, EMBER_COUNT);
+  };
+
+  const input = new InputController(window, {
+    move: (dx, dy) => {
+      if (game.getStatus() === 'idle') {
+        game.start();
+        spawnEmbers();
+      }
+      game.move(dx, dy);
+    },
+    start: () => {
+      if (game.getStatus() === 'idle') {
+        game.start();
+        spawnEmbers();
+      }
+    },
+    reset: () => {
+      game.reset();
+      embersSpawned = false;
+      canvas.focus();
+    },
+  });
+  input.attach();
+
+  const updateHud = () => {
+    const snap = game.snapshot();
+    hudTime.textContent = `${snap.time.toFixed(1)}s`;
+    hudExposure.textContent = `${Math.round(snap.exposure * 100)}%`;
+    hudScore.textContent = snap.status === 'won' ? `score ${snap.score}` : '';
+    const status = game.getStatus();
+    statusEl.textContent =
+      status === 'idle' ? 'Press Enter to start'
+      : status === 'playing' ? 'Find the exit — avoid the heat'
+      : status === 'won' ? `Cleared in ${snap.time.toFixed(1)}s · ${snap.steps} steps · score ${snap.score}`
+      : 'Overheated — press R to retry';
+  };
+
+  const resize = () => renderer.resize();
+  window.addEventListener('resize', resize);
+  resize();
+
+  let last = performance.now();
+  const frame = (now: number) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    game.update(dt);
+    renderer.render(game, { time: game.getTime(), reducedMotion });
+    updateHud();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  canvas.focus();
+}
+
+init();

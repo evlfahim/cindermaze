@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --bg: #14100e;
+  --panel: #1e1712;
+  --text: #f5ede4;
+  --muted: #a89888;
+  --accent: #fb923c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+#app {
+  width: min(100%, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 1.4rem; margin: 0; letter-spacing: 0.04em; color: var(--accent); }
+.seed { margin: 0; font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+#hud {
+  display: flex; gap: 16px; justify-content: center;
+  font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--muted);
+}
+#hud span { background: var(--panel); padding: 4px 10px; border-radius: 6px; }
+#game {
+  width: 100%;
+  aspect-ratio: 31 / 23;
+  background: #14100e;
+  border: 1px solid #2e211a;
+  border-radius: 10px;
+  touch-action: none;
+  outline: none;
+}
+#game:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { text-align: center; margin: 0; color: var(--muted); min-height: 1.4em; }
+footer { text-align: center; color: var(--muted); font-size: 0.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
