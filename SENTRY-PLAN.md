@@ -27,7 +27,7 @@ Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring
 ## Steps
 - [x] 1. Scaffold project: npm init, install typescript, vite, vitest; run vitest --run to confirm test runner works
 - [x] 2. Create src/core/maze.ts: seeded PRNG (mulberry32) and maze generator; add unit tests for determinism and solvability
-- [ ] 3. Create src/core/embers.ts: ember ignition/spread simulation over the grid; add unit tests for spread order and heat decay
+- [x] 3. Create src/core/embers.ts: ember ignition/spread simulation over the grid; add unit tests for spread order and heat decay
 - [ ] 4. Create src/core/game.ts: game state machine (idle, playing, won, lost) and scoring; add unit tests for state transitions
 - [ ] 5. Build src/ui/canvas.ts: render maze, embers, and player on canvas from core state
 - [ ] 6. Add src/ui/input.ts: keyboard/touch controls feeding core actions
