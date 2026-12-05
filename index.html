@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#game">Skip to maze</a>
     <main id="app">
       <header>
         <h1>CinderMaze</h1>
@@ -25,8 +26,8 @@
         <span id="hud-score"></span>
         <span id="hud-best"></span>
       </div>
-      <canvas id="game" aria-label="CinderMaze maze canvas"></canvas>
-      <p id="status" class="status">Press Enter to start</p>
+      <canvas id="game" tabindex="0" role="application" aria-label="CinderMaze maze" aria-describedby="status"></canvas>
+      <p id="status" class="status" role="status" aria-live="polite">Press Enter to start</p>
       <footer>
         <span>Arrows / WASD to move · Enter to start · R to reset</span>
       </footer>

@@ -38,7 +38,7 @@ export function swipeToDirection(dx: number, dy: number, threshold = 24): Direct
   return { dx: 0, dy: dy > 0 ? 1 : -1 };
 }
 
-interface KeyboardEventLike { key: string; preventDefault(): void }
+interface KeyboardEventLike { key: string; preventDefault(): void; target?: unknown }
 interface TouchLike { clientX: number; clientY: number }
 interface TouchEventLike {
   touches: TouchLike[];
@@ -87,6 +87,8 @@ export class InputController {
   }
 
   private handleKey(e: KeyboardEventLike): void {
+    const t = e.target as { tagName?: string } | null | undefined;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
     const dir = keyToDirection(e.key);
     if (dir) {
       e.preventDefault();

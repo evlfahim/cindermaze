@@ -51,7 +51,10 @@ function init(): void {
   const maze = generateMaze(seed, COLS, ROWS);
   const game = new Game(maze);
   const renderer = new CanvasRenderer(canvas);
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let reducedMotion = motionQuery?.matches ?? false;
+  const onMotionChange = (e: MediaQueryListEvent) => { reducedMotion = e.matches; };
+  motionQuery?.addEventListener?.('change', onMotionChange);
 
   const rng = mulberry32(hashSeed(`${seed}:embers`));
   let embersSpawned = false;

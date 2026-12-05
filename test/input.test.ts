@@ -90,3 +90,19 @@ describe('InputController', () => {
     c.detach();
   });
 });
+
+describe('InputController — input focus guard', () => {
+  it('ignores keys when focus is in an input', () => {
+    const target = fakeTarget();
+    const handlers = { move: vi.fn(), start: vi.fn(), reset: vi.fn() };
+    const c = new InputController(target as any, handlers);
+    c.attach();
+    target.emit('keydown', { key: 'ArrowUp', preventDefault: vi.fn(), target: { tagName: 'INPUT' } });
+    target.emit('keydown', { key: 'Enter', preventDefault: vi.fn(), target: { tagName: 'INPUT' } });
+    expect(handlers.move).not.toHaveBeenCalled();
+    expect(handlers.start).not.toHaveBeenCalled();
+    target.emit('keydown', { key: 'ArrowUp', preventDefault: vi.fn(), target: { tagName: 'CANVAS' } });
+    expect(handlers.move).toHaveBeenCalledWith(0, -1);
+    c.detach();
+  });
+});
