@@ -3,6 +3,7 @@
 import { generateMaze, mulberry32, hashSeed } from './core/maze';
 import { Game } from './core/game';
 import { resolveSeed, isDailySeed } from './core/seed';
+import { loadBest, saveBest } from './core/storage';
 import { CanvasRenderer } from './ui/canvas';
 import { InputController } from './ui/input';
 
@@ -23,6 +24,7 @@ function init(): void {
   const hudExposure = el<HTMLSpanElement>('hud-exposure');
   const hudScore = el<HTMLSpanElement>('hud-score');
   const statusEl = el<HTMLParagraphElement>('status');
+  const hudBest = el<HTMLSpanElement>('hud-best');
 
   const seed = resolveSeed(window.location.href);
   const daily = isDailySeed(seed);
@@ -53,6 +55,9 @@ function init(): void {
 
   const rng = mulberry32(hashSeed(`${seed}:embers`));
   let embersSpawned = false;
+  let bestSavedFor = false;
+
+  let best = loadBest(window.localStorage, seed);
 
   const spawnEmbers = () => {
     if (embersSpawned) return;
@@ -77,6 +82,7 @@ function init(): void {
     reset: () => {
       game.reset();
       embersSpawned = false;
+      bestSavedFor = false;
       canvas.focus();
     },
   });
@@ -84,6 +90,11 @@ function init(): void {
 
   const updateHud = () => {
     const snap = game.snapshot();
+    if (snap.status === 'won' && !bestSavedFor) {
+      bestSavedFor = true;
+      best = saveBest(window.localStorage, seed, { time: snap.time, score: snap.score, steps: snap.steps });
+    }
+    hudBest.textContent = best ? `best ${best.time.toFixed(1)}s · ${best.score}` : '';
     hudTime.textContent = `${snap.time.toFixed(1)}s`;
     hudExposure.textContent = `${Math.round(snap.exposure * 100)}%`;
     hudScore.textContent = snap.status === 'won' ? `score ${snap.score}` : '';
