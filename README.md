@@ -2,14 +2,35 @@
 
 A browser maze where embers ignite corridors and force rerouting — heat is the mechanic, not a decoration.
 
-## How to run locally
+![Desktop screenshot](docs/screenshots/desktop.png)
+
+![Mobile screenshot](docs/screenshots/mobile.png)
+
+## Why it's better than the alternatives
+
+| Approach | What it lacks | CinderMaze |
+| --- | --- | --- |
+| Generic static mazes | No dynamic state — corridors never change | Embers ignite corridors over time; the maze is never the same twice |
+| Daily-puzzle sites | No physical/heat logic | Deterministic daily seed **plus** a heat simulation that blocks and slows movement |
+| Heat-map visualizations | Not playable | A playable maze where heat is the core mechanic |
+
+## Features
+
+- Seeded procedural maze generation (daily seed, shareable URL)
+- Ember particles that ignite adjacent corridors over time
+- Heat zones that block or slow movement, forcing rerouting
+- Player path scoring based on heat exposure
+- Daily challenge mode with deterministic layout and best-time tracking
+- Replay/share via seed URL
+- Accessible keyboard controls and reduced-motion mode
+
+## Install and run
 
 ```bash
 npm install
 npm run dev      # start the dev server (Vite)
 npm run build    # type-check + production build into dist/
 npm run preview  # serve the production build locally
-npm test         # run the unit test suite (vitest)
 ```
 
 Open the printed local URL in a browser. No paid services or accounts needed.
@@ -22,6 +43,12 @@ Open the printed local URL in a browser. No paid services or accounts needed.
 - **Scoring:** your score reflects heat exposure — the less you travel through hot zones, the better. Best time/score per seed is saved in localStorage.
 - **Daily challenge:** by default the maze is generated from today's date (deterministic). The seed is shown in the header; share the URL to share the maze.
 - **Accessibility:** keyboard-only play is supported (skip link, focusable canvas, live status line). Reduced-motion mode disables flicker/transitions via `prefers-reduced-motion`.
+
+## Tests
+
+```bash
+npm test         # vitest unit suite (core logic + UI helpers)
+```
 
 ## Adding new seeds
 
