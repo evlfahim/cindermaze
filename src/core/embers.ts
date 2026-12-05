@@ -52,6 +52,12 @@ export class EmberField {
     return this.heat[y][x];
   }
 
+  /** Reset all heat to zero. */
+  clear(): void {
+    for (let y = 0; y < this.h; y++)
+      for (let x = 0; x < this.w; x++) this.heat[y][x] = 0;
+  }
+
   /** Directly ignite a cell (e.g. ember spawn). Returns true if it was a corridor. */
   ignite(x: number, y: number): boolean {
     if (!this.isCorridor(x, y)) return false;

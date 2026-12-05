@@ -79,9 +79,10 @@ export class Game {
     this.spawnEmbers();
   }
 
-  /** (Re)spawn embers deterministically from the configured seed. */
+  /** (Re)spawn embers deterministically from the configured seed. Idempotent: clears heat first. */
   spawnEmbers(): void {
     if (this.emberSeed === undefined) return;
+    this.embers.clear();
     const rng = mulberry32(hashSeed(`${this.emberSeed}:embers`));
     this.embers.spawnEmbers(rng, this.emberCount);
   }

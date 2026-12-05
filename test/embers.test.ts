@@ -71,3 +71,13 @@ describe('EmberField', () => {
     expect(cells.every(c => lineGrid[c.y][c.x] === 0)).toBe(true);
   });
 });
+
+describe('clear', () => {
+  it('resets all heat to zero', () => {
+    const f = new EmberField(lineGrid);
+    f.ignite(3, 1);
+    f.update(0.5);
+    f.clear();
+    expect(f.totalHeat()).toBe(0);
+  });
+});

@@ -189,3 +189,31 @@ describe('core ember spawning', () => {
     expect(g.embers.totalHeat()).toBe(0);
   });
 });
+
+describe('reset consistency', () => {
+  it('reset re-seeds embers to the same deterministic positions', () => {
+    const maze = generateMaze('reset-consistency', 5, 5);
+    const g = new Game(maze, {}, {}, { seed: 'reset-consistency', emberCount: 4 });
+    const snapshot = () => {
+      const cells: Array<{x:number,y:number}> = [];
+      for (let y = 0; y < maze.grid.length; y++)
+        for (let x = 0; x < maze.grid[0].length; x++)
+          if (g.embers.getHeat(x, y) > 0) cells.push({ x, y });
+      return cells;
+    };
+    const initial = snapshot();
+    g.start();
+    g.update(0.5);
+    g.reset();
+    expect(snapshot()).toEqual(initial);
+  });
+
+  it('spawnEmbers is idempotent (no double-spawn on repeated calls)', () => {
+    const maze = generateMaze('idem-seed', 5, 5);
+    const g = new Game(maze, {}, {}, { seed: 'idem-seed', emberCount: 4 });
+    const t0 = g.embers.totalHeat();
+    g.spawnEmbers();
+    g.spawnEmbers();
+    expect(g.embers.totalHeat()).toBeCloseTo(t0);
+  });
+});
