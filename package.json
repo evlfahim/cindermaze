@@ -2,14 +2,22 @@
   "name": "cindermaze",
   "version": "1.0.0",
   "description": "Browser maze where embers ignite corridors and force rerouting",
-  "main": "index.js",
+  "main": "./dist/core/index.js",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && npm run build:core",
     "preview": "vite preview",
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "build:core": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build:core"
   },
-  "keywords": [],
+  "keywords": [
+    "maze",
+    "embers",
+    "game",
+    "daily-challenge",
+    "typescript"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
@@ -17,5 +25,17 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "type": "module"
+  "type": "module",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist/core",
+    "README.md"
+  ],
+  "sideEffects": false
 }

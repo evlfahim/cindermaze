@@ -44,13 +44,24 @@ All game logic lives in `src/core` as pure TypeScript with no DOM dependencies:
 
 ### As an npm package
 
-`src/core` has no imports outside itself, so it can be published as-is:
+The core is published as a pure ESM package (`dist/core`, built by `npm run build:core`):
 
 ```bash
-npm pack   # or add a "files": ["src/core"] and build with tsc
+npm pack          # builds dist/core and produces cindermaze-<version>.tgz
+npm install ./cindermaze-<version>.tgz
 ```
 
-Consumers do `import { generateMaze, Game } from 'cindermaze/core'` and drive the game loop themselves (e.g. with their own renderer).
+Consumers do:
+
+```ts
+import { generateMaze, Game, resolveSeed } from 'cindermaze';
+
+const seed = resolveSeed(location.href);
+const maze = generateMaze(seed);
+const game = new Game(maze, {}, {}, { seed, emberCount: 4 });
+```
+
+The package ships `dist/core/*.js` (ESM) plus `.d.ts` types via the `exports` map; `main`/`types` point at the same entry. `Game` spawns embers deterministically from the seed out of the box.
 
 ### As a Web Component (`<cinder-maze>`)
 
@@ -62,7 +73,7 @@ class CinderMaze extends HTMLElement {
     super();
     const seed = this.getAttribute('seed') ?? resolveSeed(location.href);
     const maze = generateMaze(seed);
-    const game = new Game(maze, DEFAULT_GAME_CONFIG);
+    const game = new Game(maze, {}, {}, { seed, emberCount: 4 });
     // render maze/embers/player into this.shadowRoot canvas,
     // call game.update(dt) on a rAF loop, dispatch events on win/loss
   }

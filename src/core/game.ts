@@ -1,7 +1,7 @@
 // Game state machine and scoring. Pure TypeScript, no DOM.
 
-import { Maze, solveMaze, hashSeed, mulberry32 } from './maze';
-import { EmberField, EmberConfig } from './embers';
+import { Maze, solveMaze, hashSeed, mulberry32 } from './maze.js';
+import { EmberField, EmberConfig } from './embers.js';
 
 export type GameStatus = 'idle' | 'playing' | 'won' | 'lost';
 

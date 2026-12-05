@@ -40,4 +40,4 @@ Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring
 - [x] 13. Make heat affect movement in Game.move() (slow/block hot corridors) and add tests
 - [x] 14. Move ember spawning into core Game so the pure module produces a populated EmberField out of the box
 - [x] 15. Fix reset so a fresh EmberField is re-seeded/spawned consistently
-- [ ] 16. Add real package.json exports/files/types and a working npm pack for the core plugin
+- [x] 16. Add real package.json exports/files/types and a working npm pack for the core plugin
