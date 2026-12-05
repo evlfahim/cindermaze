@@ -1,0 +1,2 @@
+- 2026-12-05 08:49 Step 1 done: Scaffolded CinderMaze: npm init with type:module, installed typescript/vite/vitest, added tsconfig.json (strict, bundler resolution), test/smoke.test.ts verified vitest runs (1 passed), then removed smoke test. Scripts: dev/build/preview/test.
+- 2026-12-05 08:52 Step 2 done: src/core/maze.ts (mulberry32 PRNG, FNV-1a hashSeed, recursive-backtracker generator, BFS solver) + test/maze.test.ts (7 tests: determinism, range, solvability across 50 seeds, corridor corners). vitest 7/7 pass, tsc clean.
