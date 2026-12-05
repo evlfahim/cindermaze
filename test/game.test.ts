@@ -89,3 +89,63 @@ describe('Game state machine', () => {
     expect(g.score()).toBe(0);
   });
 });
+
+describe('heat-affected movement', () => {
+  it('blocks moves into cells at/above blockHeat', () => {
+    const g = makeGame();
+    g.start();
+    const start = g.getPlayer();
+    // ignite all corridor neighbors of start
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nx = start.x+dx, ny = start.y+dy;
+      if (g.maze.grid[ny]?.[nx] === 0) g.embers.ignite(nx, ny);
+    }
+    // ignite neighbors to full heat
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nx = start.x+dx, ny = start.y+dy;
+      if (g.maze.grid[ny]?.[nx] === 0) g.embers.ignite(nx, ny);
+    }
+    let moved = false;
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      if (g.move(dx,dy)) moved = true;
+    }
+    // all neighbors hot (>= blockHeat after double ignite) -> no move
+    expect(moved).toBe(false);
+  });
+
+  it('slows moves into warm cells by adding time', () => {
+    const g = makeGame();
+    g.start();
+    const start = g.getPlayer();
+    // find a corridor neighbor and set heat between slowHeat and blockHeat
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    let target: {x:number,y:number}|null = null;
+    for (const [dx,dy] of dirs) {
+      const nx = start.x+dx, ny = start.y+dy;
+      if (g.maze.grid[ny]?.[nx] === 0) { target = {x:nx,y:ny}; break; }
+    }
+    expect(target).not.toBeNull();
+    // set heat to 0.5 (between slowHeat 0.45 and blockHeat 0.85)
+    (g.embers as any).heat[target!.y][target!.x] = 0.5;
+    const t0 = g.getTime();
+    expect(g.move(target!.x - start.x, target!.y - start.y)).toBe(true);
+    expect(g.getTime()).toBeCloseTo(t0 + 0.35);
+  });
+
+  it('does not slow moves into cool cells', () => {
+    const g = makeGame();
+    g.start();
+    const start = g.getPlayer();
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    for (const [dx,dy] of dirs) {
+      const nx = start.x+dx, ny = start.y+dy;
+      if (g.maze.grid[ny]?.[nx] === 0) {
+        const t0 = g.getTime();
+        expect(g.move(dx,dy)).toBe(true);
+        expect(g.getTime()).toBe(t0);
+        return;
+      }
+    }
+    throw new Error('no corridor neighbor');
+  });
+});

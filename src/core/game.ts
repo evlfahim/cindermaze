@@ -14,6 +14,12 @@ export interface GameConfig {
   exposureDecay: number;
   /** Heat above which a cell counts as "hot" for exposure. */
   hotThreshold: number;
+  /** Heat at/above which a corridor is blocked to movement. */
+  blockHeat: number;
+  /** Heat at/above which a move is allowed but costs extra time. */
+  slowHeat: number;
+  /** Extra seconds added to the clock for a move into a slow cell. */
+  slowTime: number;
 }
 
 export const DEFAULT_GAME_CONFIG: GameConfig = {
@@ -21,6 +27,9 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   exposureRate: 0.55,
   exposureDecay: 0.25,
   hotThreshold: 0.3,
+  blockHeat: 0.85,
+  slowHeat: 0.45,
+  slowTime: 0.35,
 };
 
 export interface GameSnapshot {
@@ -86,8 +95,11 @@ export class Game {
     const ny = this.player.y + dy;
     if (nx < 0 || ny < 0 || ny >= this.maze.grid.length || nx >= this.maze.grid[0].length) return false;
     if (this.maze.grid[ny][nx] !== 0) return false;
+    const heat = this.embers.getHeat(nx, ny);
+    if (heat >= this.config.blockHeat) return false;
     this.player = { x: nx, y: ny };
     this.steps++;
+    if (heat >= this.config.slowHeat) this.time += this.config.slowTime;
     if (nx === this.maze.end.x && ny === this.maze.end.y) {
       this.status = 'won';
     }
