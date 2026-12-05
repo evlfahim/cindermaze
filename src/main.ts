@@ -2,7 +2,7 @@
 
 import { generateMaze, mulberry32, hashSeed } from './core/maze';
 import { Game } from './core/game';
-import { resolveSeed } from './core/seed';
+import { resolveSeed, isDailySeed } from './core/seed';
 import { CanvasRenderer } from './ui/canvas';
 import { InputController } from './ui/input';
 
@@ -25,7 +25,26 @@ function init(): void {
   const statusEl = el<HTMLParagraphElement>('status');
 
   const seed = resolveSeed(window.location.href);
-  seedLabel.textContent = `seed: ${seed}`;
+  const daily = isDailySeed(seed);
+  seedLabel.textContent = `seed: ${seed}${daily ? ' (daily)' : ''}`;
+
+  const seedForm = el<HTMLFormElement>('seed-form');
+  const seedInput = el<HTMLInputElement>('seed-input');
+  const dailyBtn = el<HTMLButtonElement>('seed-daily');
+  seedInput.value = daily ? '' : seed;
+  dailyBtn.disabled = daily;
+  seedForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = seedInput.value.trim();
+    const url = new URL(window.location.href);
+    if (v) url.searchParams.set('seed', v); else url.searchParams.delete('seed');
+    window.location.href = url.toString();
+  });
+  dailyBtn.addEventListener('click', () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('seed');
+    window.location.href = url.toString();
+  });
 
   const maze = generateMaze(seed, COLS, ROWS);
   const game = new Game(maze);

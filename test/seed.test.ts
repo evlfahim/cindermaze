@@ -15,3 +15,12 @@ describe('seed resolution', () => {
     expect(resolveSeed('http://x/', new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 });
+
+describe('isDailySeed', () => {
+  it('detects daily vs custom seeds', async () => {
+    const { isDailySeed } = await import('../src/core/seed');
+    const now = new Date(2026, 0, 5);
+    expect(isDailySeed('2026-01-05', now)).toBe(true);
+    expect(isDailySeed('custom', now)).toBe(false);
+  });
+});

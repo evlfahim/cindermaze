@@ -12,6 +12,12 @@
       <header>
         <h1>CinderMaze</h1>
         <p id="seed-label" class="seed"></p>
+        <form id="seed-form" class="seed-form">
+          <label for="seed-input" class="sr-only">Custom seed</label>
+          <input id="seed-input" type="text" placeholder="custom seed" autocomplete="off" />
+          <button type="submit">Apply</button>
+          <button type="button" id="seed-daily">Daily</button>
+        </form>
       </header>
       <div id="hud" aria-live="polite">
         <span id="hud-time">0.0s</span>

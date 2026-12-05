@@ -23,3 +23,8 @@ export function seedFromUrl(url: string): string | null {
 export function resolveSeed(url: string, now: Date = new Date()): string {
   return seedFromUrl(url) ?? dateSeed(now);
 }
+
+/** True if the seed is the daily seed for the given date (i.e. not a custom override). */
+export function isDailySeed(seed: string, now: Date = new Date()): boolean {
+  return seed === dateSeed(now);
+}

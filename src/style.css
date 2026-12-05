@@ -46,3 +46,15 @@ footer { text-align: center; color: var(--muted); font-size: 0.75rem; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.seed-form { display: flex; gap: 6px; align-items: center; }
+.seed-form input {
+  background: var(--panel); color: var(--text); border: 1px solid #2e211a;
+  border-radius: 6px; padding: 5px 8px; font-family: ui-monospace, monospace; font-size: 0.8rem; width: 140px;
+}
+.seed-form button {
+  background: var(--panel); color: var(--text); border: 1px solid #2e211a;
+  border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 0.8rem;
+}
+.seed-form button:hover { border-color: var(--accent); color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
