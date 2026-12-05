@@ -25,7 +25,7 @@ TypeScript + Vite + vanilla DOM/Canvas, no paid services; core logic in src/core
 Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring) with a small API; wrap as an npm package or a Web Component (<cinder-maze>) so other sites/tools can embed it without the game UI
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, install typescript, vite, vitest; run vitest --run to confirm test runner works
+- [x] 1. Scaffold project: npm init, install typescript, vite, vitest; run vitest --run to confirm test runner works
 - [ ] 2. Create src/core/maze.ts: seeded PRNG (mulberry32) and maze generator; add unit tests for determinism and solvability
 - [ ] 3. Create src/core/embers.ts: ember ignition/spread simulation over the grid; add unit tests for spread order and heat decay
 - [ ] 4. Create src/core/game.ts: game state machine (idle, playing, won, lost) and scoring; add unit tests for state transitions
