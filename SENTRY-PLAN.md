@@ -35,5 +35,5 @@ Expose src/core as a pure TypeScript module (maze gen, ember simulation, scoring
 - [x] 8. Add daily seed mode: deterministic seed from date, show seed in UI, allow custom seed override
 - [x] 9. Add scoring/best-time persistence via localStorage; add test for score calculation
 - [x] 10. Add reduced-motion and keyboard-only accessibility pass; verify with manual checklist
-- [ ] 11. Add build and preview scripts; run npm run build and npm run preview to verify
+- [x] 11. Add build and preview scripts; run npm run build and npm run preview to verify
 - [ ] 12. Write README.md: how to run locally, how to play, how to turn core into a plugin (npm package / Web Component), and how to add new seeds
