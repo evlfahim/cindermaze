@@ -1,6 +1,6 @@
 // Game state machine and scoring. Pure TypeScript, no DOM.
 
-import { Maze, solveMaze } from './maze';
+import { Maze, solveMaze, hashSeed, mulberry32 } from './maze';
 import { EmberField, EmberConfig } from './embers';
 
 export type GameStatus = 'idle' | 'playing' | 'won' | 'lost';
@@ -32,6 +32,13 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   slowTime: 0.35,
 };
 
+export interface GameOptions {
+  /** Seed used to deterministically spawn embers. If omitted, no embers are spawned. */
+  seed?: string;
+  /** Number of embers to spawn. Defaults to 4. */
+  emberCount?: number;
+}
+
 export interface GameSnapshot {
   status: GameStatus;
   player: { x: number; y: number };
@@ -56,15 +63,27 @@ export class Game {
   private steps = 0;
   private heatExposure = 0;
   private readonly optimalLength: number;
+  private readonly emberSeed?: string;
+  private readonly emberCount: number;
 
-  constructor(maze: Maze, emberConfig: Partial<EmberConfig> = {}, gameConfig: Partial<GameConfig> = {}) {
+  constructor(maze: Maze, emberConfig: Partial<EmberConfig> = {}, gameConfig: Partial<GameConfig> = {}, options: GameOptions = {}) {
     this.maze = maze;
     this.emberConfig = emberConfig;
+    this.emberSeed = options.seed;
+    this.emberCount = options.emberCount ?? 4;
     this.embers = new EmberField(maze.grid, emberConfig);
     this.config = { ...DEFAULT_GAME_CONFIG, ...gameConfig };
     this.player = { ...maze.start };
     const path = solveMaze(maze);
     this.optimalLength = path ? path.length - 1 : 0;
+    this.spawnEmbers();
+  }
+
+  /** (Re)spawn embers deterministically from the configured seed. */
+  spawnEmbers(): void {
+    if (this.emberSeed === undefined) return;
+    const rng = mulberry32(hashSeed(`${this.emberSeed}:embers`));
+    this.embers.spawnEmbers(rng, this.emberCount);
   }
 
   getStatus(): GameStatus { return this.status; }
@@ -80,6 +99,7 @@ export class Game {
 
   reset(): void {
     this.embers = new EmberField(this.maze.grid, this.emberConfig);
+    this.spawnEmbers();
     this.status = 'idle';
     this.player = { ...this.maze.start };
     this.time = 0;

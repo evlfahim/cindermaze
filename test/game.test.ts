@@ -149,3 +149,43 @@ describe('heat-affected movement', () => {
     throw new Error('no corridor neighbor');
   });
 });
+
+describe('core ember spawning', () => {
+  it('spawns embers out of the box when constructed with a seed', () => {
+    const maze = generateMaze('spawn-seed', 5, 5);
+    const g = new Game(maze, {}, {}, { seed: 'spawn-seed', emberCount: 4 });
+    let hot = 0;
+    for (let y = 0; y < maze.grid.length; y++)
+      for (let x = 0; x < maze.grid[0].length; x++)
+        if (g.embers.getHeat(x, y) > 0) hot++;
+    expect(hot).toBeGreaterThan(0);
+  });
+
+  it('is deterministic for the same seed', () => {
+    const maze = generateMaze('det-seed', 5, 5);
+    const a = new Game(maze, {}, {}, { seed: 'det-seed', emberCount: 4 });
+    const b = new Game(maze, {}, {}, { seed: 'det-seed', emberCount: 4 });
+    for (let y = 0; y < maze.grid.length; y++)
+      for (let x = 0; x < maze.grid[0].length; x++)
+        expect(a.embers.getHeat(x, y)).toBe(b.embers.getHeat(x, y));
+  });
+
+  it('re-spawns embers on reset', () => {
+    const maze = generateMaze('reset-seed', 5, 5);
+    const g = new Game(maze, {}, {}, { seed: 'reset-seed', emberCount: 4 });
+    g.start();
+    g.update(0.5);
+    g.reset();
+    let hot = 0;
+    for (let y = 0; y < maze.grid.length; y++)
+      for (let x = 0; x < maze.grid[0].length; x++)
+        if (g.embers.getHeat(x, y) > 0) hot++;
+    expect(hot).toBeGreaterThan(0);
+  });
+
+  it('spawns nothing without a seed', () => {
+    const maze = generateMaze('no-seed', 5, 5);
+    const g = new Game(maze);
+    expect(g.embers.totalHeat()).toBe(0);
+  });
+});

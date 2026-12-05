@@ -1,6 +1,6 @@
 // CinderMaze entry point: wire core + UI + game loop.
 
-import { generateMaze, mulberry32, hashSeed } from './core/maze';
+import { generateMaze } from './core/maze';
 import { Game } from './core/game';
 import { resolveSeed, isDailySeed } from './core/seed';
 import { loadBest, saveBest } from './core/storage';
@@ -49,42 +49,27 @@ function init(): void {
   });
 
   const maze = generateMaze(seed, COLS, ROWS);
-  const game = new Game(maze);
+  const game = new Game(maze, {}, {}, { seed, emberCount: EMBER_COUNT });
   const renderer = new CanvasRenderer(canvas);
   const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   let reducedMotion = motionQuery?.matches ?? false;
   const onMotionChange = (e: MediaQueryListEvent) => { reducedMotion = e.matches; };
   motionQuery?.addEventListener?.('change', onMotionChange);
 
-  const rng = mulberry32(hashSeed(`${seed}:embers`));
-  let embersSpawned = false;
   let bestSavedFor = false;
 
   let best = loadBest(window.localStorage, seed);
 
-  const spawnEmbers = () => {
-    if (embersSpawned) return;
-    embersSpawned = true;
-    game.embers.spawnEmbers(rng, EMBER_COUNT);
-  };
-
   const input = new InputController(window, {
     move: (dx, dy) => {
-      if (game.getStatus() === 'idle') {
-        game.start();
-        spawnEmbers();
-      }
+      if (game.getStatus() === 'idle') game.start();
       game.move(dx, dy);
     },
     start: () => {
-      if (game.getStatus() === 'idle') {
-        game.start();
-        spawnEmbers();
-      }
+      if (game.getStatus() === 'idle') game.start();
     },
     reset: () => {
       game.reset();
-      embersSpawned = false;
       bestSavedFor = false;
       canvas.focus();
     },
